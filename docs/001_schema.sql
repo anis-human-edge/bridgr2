@@ -7,21 +7,21 @@
 -- Order:
 --   1. Extensions
 --   2. Enums
---   3. Helper functions (auth context via Supabase Auth)
---   4. Core identity tables (users linked to auth.users, brands, creators)
---   5. Creator sub-tables (platform links, featured content)
---   6. Products
---   7. Cycles + AI audits + scores
---   8. Reactions + signals
---   9. Deals + content + affiliate
---  10. Messaging (deal-gated + Pro DM)
---  11. Subscriptions + payouts
---  12. Disputes
---  13. Manager audit trail
---  14. Events (attendees, matches)
---  15. Indexes
---  16. updated_at triggers
---  17. RLS enablement (policies live in /supabase/rls/, shipped in SPEC-004)
+--   3. Core identity tables (users linked to auth.users, brands, creators)
+--      Helper functions (current_user_id, current_user_role) after users table
+--   4. Creator sub-tables (platform links, featured content)
+--   5. Products
+--   6. Cycles + AI audits + scores
+--   7. Reactions + signals
+--   8. Deals + content + affiliate
+--   9. Messaging (deal-gated + Pro DM)
+--  10. Subscriptions + payouts
+--  11. Disputes
+--  12. Manager audit trail
+--  13. Events (attendees, matches)
+--  14. Indexes
+--  15. updated_at triggers
+--  16. RLS enablement (policies live in /supabase/rls/, shipped in SPEC-004)
 --
 -- All monetary values are stored as integer pence (GBP). Never floats.
 -- All timestamps are timestamptz, defaulted to now(), UTC assumed.
@@ -94,19 +94,7 @@ create type manager_action_type as enum (
 );
 
 -- ----------------------------------------------------------------------------
--- 3. Helper functions (auth context for RLS)
--- ----------------------------------------------------------------------------
-
-create or replace function public.current_user_id() returns uuid as $$
-  select auth.uid()
-$$ language sql stable security definer;
-
-create or replace function public.current_user_role() returns user_role as $$
-  select role from public.users where id = auth.uid()
-$$ language sql stable security definer;
-
--- ----------------------------------------------------------------------------
--- 4. Core identity tables
+-- 3. Core identity tables
 -- ----------------------------------------------------------------------------
 
 create table public.users (
@@ -120,6 +108,15 @@ create table public.users (
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now()
 );
+
+-- Helper functions (depend on users table existing)
+create or replace function public.current_user_id() returns uuid as $$
+  select auth.uid()
+$$ language sql stable security definer;
+
+create or replace function public.current_user_role() returns user_role as $$
+  select role from public.users where id = auth.uid()
+$$ language sql stable security definer;
 
 create table public.brands (
   id uuid primary key default uuid_generate_v4(),

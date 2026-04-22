@@ -1,3 +1,13 @@
+export type {
+  Database,
+  Tables,
+  TablesInsert,
+  TablesUpdate,
+  Enums,
+} from "./db";
+
+export type { Database as default } from "./db";
+
 export type UserRole = "brand" | "creator" | "manager";
 
 export type BrandVisibility =

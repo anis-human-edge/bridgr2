@@ -8,6 +8,7 @@
     "typecheck": "pnpm --filter @bridgr/web typecheck",
     "test": "pnpm --filter @bridgr/web test",
     "test:e2e": "pnpm --filter @bridgr/web test:e2e",
+    "db:types": "supabase gen types typescript --project-id ljadxacpdlwaylflqfnd > packages/types/src/db.ts",
     "prepare": "husky"
   },
   "engines": {
