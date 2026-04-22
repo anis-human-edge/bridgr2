@@ -1,0 +1,38 @@
+# Spec Status Tracker
+
+| Spec | Name | Status | Completed |
+|------|------|--------|-----------|
+| SPEC-001 | Project Bootstrap | Complete | 2026-04-22 |
+| SPEC-002 | Supabase Schema + Migrations | Pending | |
+| SPEC-003 | Supabase Auth + Role Routing | Pending | |
+| SPEC-004 | Row-Level Security Policies | Pending | |
+| SPEC-005 | Landing Page | Pending | |
+| SPEC-006 | Brand Intelligence Planner (Structure) | Pending | |
+| SPEC-007 | AI Intelligence Engine | Pending | |
+| SPEC-008 | Sign-Up Conversion Modal | Pending | |
+| SPEC-009 | Product Profile Editor | Pending | |
+| SPEC-010 | Live Published Product Profile | Pending | |
+| SPEC-011 | AI Product Chatbot | Pending | |
+| SPEC-012 | Brand Dashboard | Pending | |
+| SPEC-013 | Creator Discovery Browser | Pending | |
+| SPEC-014 | Creator Planner | Pending | |
+| SPEC-015 | Creator Profile Editor | Pending | |
+| SPEC-016 | Published Creator Profile | Pending | |
+| SPEC-017 | Product Pool Browser | Pending | |
+| SPEC-018 | Creator Dashboard + Standing | Pending | |
+| SPEC-019 | Cycle Management | Pending | |
+| SPEC-020 | AI Audit Engine | Pending | |
+| SPEC-021 | Scoring Engine | Pending | |
+| SPEC-022 | Top 10 Publish System | Pending | |
+| SPEC-023 | Event Night Mobile Views | Pending | |
+| SPEC-024 | Deal Management | Pending | |
+| SPEC-025 | First-Party Affiliate Tracking | Pending | |
+| SPEC-026 | Stripe Connect Payouts | Pending | |
+| SPEC-027 | Messaging System | Pending | |
+| SPEC-028 | Manager Dashboard Shell | Pending | |
+| SPEC-029 | Applications Queue | Pending | |
+| SPEC-030 | Scoring Oversight + Override | Pending | |
+| SPEC-031 | Disputes Management | Pending | |
+| SPEC-032 | Transactional Email | Pending | |
+| SPEC-033 | PostHog Analytics | Pending | |
+| SPEC-034 | PDF Intelligence Report | Pending | |

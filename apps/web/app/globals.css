@@ -1,0 +1,74 @@
+@import "tailwindcss";
+
+/* ============================================================================
+   Bridgr Design Tokens
+   Every component consumes these. No ad-hoc colours, no inline hex codes.
+   ============================================================================ */
+
+:root {
+  /* Backgrounds */
+  --bg-base: #0d0e14;
+  --bg-panel: #11121a;
+  --bg-card: #1c1f2e;
+  --bg-card-hover: #222538;
+
+  /* Role-coded */
+  --brand-red: #c03b1b;
+  --creator-green: #1c5c3f;
+  --ai-purple: #3d3075;
+  --manager-amber: #c49a3c;
+
+  /* Data + accents */
+  --amber-gold: #c9a245;
+  --success-green: #3aaa78;
+
+  /* Text */
+  --text-primary: #f2ede4;
+  --text-secondary: #a09890;
+  --text-muted: #5a6070;
+
+  /* Forms */
+  --form-border-color: rgba(255, 255, 255, 0.08);
+  --form-radius: 10px;
+  --form-focus: #c9a245;
+}
+
+@theme inline {
+  /* Backgrounds */
+  --color-bg-base: var(--bg-base);
+  --color-bg-panel: var(--bg-panel);
+  --color-bg-card: var(--bg-card);
+  --color-bg-card-hover: var(--bg-card-hover);
+
+  /* Role colours */
+  --color-brand-red: var(--brand-red);
+  --color-creator-green: var(--creator-green);
+  --color-ai-purple: var(--ai-purple);
+  --color-manager-amber: var(--manager-amber);
+
+  /* Data */
+  --color-amber-gold: var(--amber-gold);
+  --color-success-green: var(--success-green);
+
+  /* Text */
+  --color-text-primary: var(--text-primary);
+  --color-text-secondary: var(--text-secondary);
+  --color-text-muted: var(--text-muted);
+
+  /* Fonts */
+  --font-sans: var(--font-plus-jakarta);
+  --font-serif: var(--font-playfair);
+  --font-mono: var(--font-dm-mono);
+}
+
+body {
+  background: var(--bg-base);
+  color: var(--text-primary);
+  font-family: var(--font-sans, "Plus Jakarta Sans", system-ui, sans-serif);
+}
+
+/* Focus ring using the amber-gold form focus token */
+*:focus-visible {
+  outline: 2px solid var(--form-focus);
+  outline-offset: 2px;
+}

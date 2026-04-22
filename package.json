@@ -1,0 +1,19 @@
+{
+  "name": "bridgr",
+  "private": true,
+  "scripts": {
+    "dev": "pnpm --filter @bridgr/web dev",
+    "build": "pnpm --filter @bridgr/web build",
+    "lint": "pnpm --filter @bridgr/web lint",
+    "typecheck": "pnpm --filter @bridgr/web typecheck",
+    "test": "pnpm --filter @bridgr/web test",
+    "test:e2e": "pnpm --filter @bridgr/web test:e2e",
+    "prepare": "husky"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "husky": "^9.1.7"
+  }
+}
