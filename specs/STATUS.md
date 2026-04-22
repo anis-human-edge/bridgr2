@@ -4,7 +4,7 @@
 |------|------|--------|-----------|
 | SPEC-001 | Project Bootstrap | Complete | 2026-04-22 |
 | SPEC-002 | Supabase Schema + Migrations | Complete | 2026-04-22 |
-| SPEC-003 | Supabase Auth + Role Routing | Pending | |
+| SPEC-003 | Supabase Auth + Role Routing | Complete | 2026-04-22 |
 | SPEC-004 | Row-Level Security Policies | Pending | |
 | SPEC-005 | Landing Page | Pending | |
 | SPEC-006 | Brand Intelligence Planner (Structure) | Pending | |
