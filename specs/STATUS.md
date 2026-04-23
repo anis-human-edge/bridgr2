@@ -26,7 +26,7 @@
 | SPEC-022 | Top 10 Publish System | Complete | 2026-04-23 |
 | SPEC-023 | Event Night Mobile Views | Complete | 2026-04-23 |
 | SPEC-024 | Deal Management | Complete | 2026-04-23 |
-| SPEC-025 | First-Party Affiliate Tracking | Pending | |
+| SPEC-025 | First-Party Affiliate Tracking | Complete | 2026-04-23 |
 | SPEC-026 | Stripe Connect Payouts | Pending | |
 | SPEC-027 | Messaging System | Pending | |
 | SPEC-028 | Manager Dashboard Shell | Pending | |
