@@ -60,6 +60,12 @@ const eslintConfig = defineConfig([
       "@typescript-eslint/no-explicit-any": "error",
     },
   },
+  {
+    files: ["emails/**/*.tsx", "emails/**/*.ts"],
+    rules: {
+      "bridgr/no-inline-hex": "off",
+    },
+  },
 ]);
 
 export default eslintConfig;
