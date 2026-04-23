@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { createSupabaseService } from "@/lib/db/supabase-service";
 import { createHmac } from "crypto";
 import { z } from "zod/v4";
+import { serverTrack } from "@/lib/analytics/events";
 
 const conversionSchema = z.object({
   deal_code: z.string(),
@@ -93,6 +94,12 @@ export async function POST(request: NextRequest) {
     revenue_pence: revenuePence,
     commission_pence: commissionPence,
     platform_fee_pence: platformFeePence,
+  });
+
+  serverTrack("system", "affiliate_conversion", {
+    link_id: link.id,
+    deal_id: link.deal_id,
+    revenue_pence: revenuePence,
   });
 
   return NextResponse.json({

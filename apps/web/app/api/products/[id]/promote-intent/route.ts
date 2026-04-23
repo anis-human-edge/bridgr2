@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { createSupabaseServer } from "@/lib/db/supabase-server";
 import { z } from "zod";
+import { serverTrack } from "@/lib/analytics/events";
 
 type RouteContext = {
   params: Promise<{ id: string }>;
@@ -72,6 +73,11 @@ export async function POST(request: NextRequest, context: RouteContext) {
       { status: 500 }
     );
   }
+
+  serverTrack(user.id, "promote_intent_fired", {
+    product_id: productId,
+    creator_id: user.id,
+  });
 
   return NextResponse.json({ recorded: true }, { status: 201 });
 }

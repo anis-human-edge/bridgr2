@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { createSupabaseBrowser } from "@/lib/db/supabase-browser";
 import { usePlannerStore } from "@/lib/planner/store";
 import { Globe, BarChart3, MessageSquare, X, CheckCircle2 } from "lucide-react";
+import { trackSignupModalShown, trackSignupSuccess, identifyUser } from "@/lib/analytics/events";
 
 type Tab = "create" | "login";
 
@@ -64,11 +65,14 @@ export function SignUpModal({ open, onClose }: SignUpModalProps) {
   }, [open, handleKeyDown]);
 
   useEffect(() => {
-    if (open && modalRef.current) {
-      const first = modalRef.current.querySelector<HTMLElement>(
-        'input, button[type="submit"]'
-      );
-      first?.focus();
+    if (open) {
+      trackSignupModalShown();
+      if (modalRef.current) {
+        const first = modalRef.current.querySelector<HTMLElement>(
+          'input, button[type="submit"]'
+        );
+        first?.focus();
+      }
     }
   }, [open, tab]);
 
@@ -174,6 +178,8 @@ export function SignUpModal({ open, onClose }: SignUpModalProps) {
     setProductId(product.id);
     setSuccess(true);
     setLoading(false);
+    identifyUser(user.id, { email: user.email, role: "brand" });
+    trackSignupSuccess({ role: "brand" });
   }
 
   async function handleLogin(e: React.FormEvent) {

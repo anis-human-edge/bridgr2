@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { createSupabaseServer } from "@/lib/db/supabase-server";
+import { serverTrack } from "@/lib/analytics/events";
 
 type RouteContext = {
   params: Promise<{ id: string }>;
@@ -61,6 +62,12 @@ export async function POST(request: NextRequest, context: RouteContext) {
       { status: 500 }
     );
   }
+
+  serverTrack(user.id, "product_liked", {
+    product_id: productId,
+    is_first_time: !existing,
+    creator_id: user.id,
+  });
 
   return NextResponse.json({ liked: true });
 }

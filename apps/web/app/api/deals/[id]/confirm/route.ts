@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { createSupabaseServer } from "@/lib/db/supabase-server";
 import { getUser } from "@/lib/auth/get-user";
+import { serverTrack } from "@/lib/analytics/events";
 
 export async function POST(
   _request: NextRequest,
@@ -68,6 +69,16 @@ export async function POST(
         .update({ creator_confirmed_at: now })
         .eq("id", dealId);
     }
+  }
+
+  if (bothConfirmed) {
+    serverTrack(userId, "deal_confirmed", {
+      deal_id: dealId,
+      product_id: deal.product_id,
+      brand_id: deal.brand_id,
+      creator_id: deal.creator_id,
+      commission_rate: deal.commission_rate_pct,
+    });
   }
 
   return NextResponse.json({

@@ -3,6 +3,7 @@ import { createSupabaseServer } from "@/lib/db/supabase-server";
 import { getUser } from "@/lib/auth/get-user";
 import { z } from "zod/v4";
 import type { Json } from "@bridgr/types";
+import { serverTrack } from "@/lib/analytics/events";
 
 const actionSchema = z.object({
   targetType: z.enum(["brand", "creator", "product"]),
@@ -95,6 +96,12 @@ export async function POST(request: NextRequest) {
     reason: reason ?? `${action}d`,
     metadata: { reasonCode: reasonCode ?? null } as Json,
   });
+
+  if (targetType === "product" && action === "approve") {
+    serverTrack(auth.user.id, "product_published", {
+      product_id: targetId,
+    });
+  }
 
   return NextResponse.json({ ok: true, action, targetType, targetId });
 }

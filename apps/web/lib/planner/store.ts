@@ -8,6 +8,7 @@ import type {
   AnalysisState,
 } from "./types";
 import { getDemoData } from "./demo-data";
+import { trackPlannerStep } from "@/lib/analytics/events";
 
 interface PlannerStore {
   currentStep: StepNumber;
@@ -99,7 +100,20 @@ export const usePlannerStore = create<PlannerStore>()(
       analysisError: null,
       isAiMode: false,
 
-      setStep: (step) => set({ currentStep: step }),
+      setStep: (step) => {
+        const prev = get().currentStep;
+        set({ currentStep: step });
+        if (step > prev) {
+          const STEP_NAMES: Record<StepNumber, string> = {
+            1: "product_info",
+            2: "target_audience",
+            3: "competitive",
+            4: "channel_strategy",
+            5: "launch_plan",
+          };
+          trackPlannerStep({ step: prev, step_name: STEP_NAMES[prev] });
+        }
+      },
 
       updateStepData: (step, data) =>
         set((state) => ({
