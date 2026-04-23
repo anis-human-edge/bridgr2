@@ -61,7 +61,7 @@ const eslintConfig = defineConfig([
     },
   },
   {
-    files: ["emails/**/*.tsx", "emails/**/*.ts"],
+    files: ["emails/**/*.tsx", "emails/**/*.ts", "app/print/**/*.tsx"],
     rules: {
       "bridgr/no-inline-hex": "off",
     },
