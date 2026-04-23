@@ -16,8 +16,8 @@
 | SPEC-012 | Brand Dashboard | Complete | 2026-04-23 |
 | SPEC-013 | Creator Discovery Browser | Complete | 2026-04-23 |
 | SPEC-014 | Creator Planner | Complete | 2026-04-23 |
-| SPEC-015 | Creator Profile Editor | Pending | |
-| SPEC-016 | Published Creator Profile | Pending | |
+| SPEC-015 | Creator Profile Editor | Complete | 2026-04-23 |
+| SPEC-016 | Published Creator Profile | Complete | 2026-04-23 |
 | SPEC-017 | Product Pool Browser | Pending | |
 | SPEC-018 | Creator Dashboard + Standing | Pending | |
 | SPEC-019 | Cycle Management | Pending | |

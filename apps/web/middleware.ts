@@ -81,8 +81,13 @@ export async function middleware(request: NextRequest) {
     return NextResponse.redirect(url);
   }
 
+  const isPublicCreatorPath =
+    pathname === "/creator/apply" ||
+    /^\/creator\/[^/]+$/.test(pathname);
+
   if (
     pathname.startsWith("/creator") &&
+    !isPublicCreatorPath &&
     role !== "creator" &&
     role !== "manager"
   ) {
