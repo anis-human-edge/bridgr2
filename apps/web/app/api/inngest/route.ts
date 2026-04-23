@@ -2,6 +2,11 @@ import { serve } from "inngest/next";
 import { inngest } from "@/lib/inngest/client";
 import { createMonthlyCycle, advanceCycleStage } from "@/lib/inngest/cycle-cron";
 import { auditProductsOnCycleStart, runProductAudit } from "@/lib/inngest/ai-audit";
+import {
+  computeProductScores,
+  computeCreatorScores,
+  triggerDailyScoring,
+} from "@/lib/inngest/scoring";
 
 export const { GET, POST, PUT } = serve({
   client: inngest,
@@ -10,5 +15,8 @@ export const { GET, POST, PUT } = serve({
     advanceCycleStage,
     auditProductsOnCycleStart,
     runProductAudit,
+    computeProductScores,
+    computeCreatorScores,
+    triggerDailyScoring,
   ],
 });
