@@ -8,7 +8,7 @@ function isPublicPath(pathname: string): boolean {
   if (PUBLIC_PATHS.includes(pathname)) return true;
   if (pathname.startsWith("/(public)") || pathname.startsWith("/api/auth") || pathname.startsWith("/api/planner") || pathname.startsWith("/api/creator-planner"))
     return true;
-  if (pathname.startsWith("/product/") || pathname.startsWith("/api/products/") || pathname.startsWith("/api/creators/") || pathname.startsWith("/api/pool") || pathname.startsWith("/api/inngest") || pathname.startsWith("/api/cycles"))
+  if (pathname.startsWith("/product/") || pathname.startsWith("/api/products/") || pathname.startsWith("/api/creators/") || pathname.startsWith("/api/pool") || pathname.startsWith("/api/inngest") || pathname.startsWith("/api/cycles") || pathname.startsWith("/cycles/"))
     return true;
   // Static assets and Next.js internals
   if (pathname.startsWith("/_next") || pathname.startsWith("/favicon"))
