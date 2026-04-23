@@ -8,6 +8,8 @@ function isPublicPath(pathname: string): boolean {
   if (PUBLIC_PATHS.includes(pathname)) return true;
   if (pathname.startsWith("/(public)") || pathname.startsWith("/api/auth") || pathname.startsWith("/api/planner"))
     return true;
+  if (pathname.startsWith("/product/") || pathname.startsWith("/api/products/"))
+    return true;
   // Static assets and Next.js internals
   if (pathname.startsWith("/_next") || pathname.startsWith("/favicon"))
     return true;
