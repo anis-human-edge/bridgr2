@@ -1,8 +1,10 @@
 "use client";
 
+import { useState, useEffect, useRef } from "react";
 import { usePlannerStore } from "@/lib/planner/store";
 import { Step1Form, Step2Form, Step3Form, Step4Form, Step5Form } from "@/components/planner/step-forms";
 import { RightPanel } from "@/components/planner/right-panel";
+import { SignUpModal } from "@/components/planner/sign-up-modal";
 import { CheckCircle2, Loader2 } from "lucide-react";
 import type { StepNumber } from "@/lib/planner/types";
 
@@ -31,6 +33,16 @@ export default function PlannerPage() {
   const runAnalysis = usePlannerStore((s) => s.runAnalysis);
   const analysisError = usePlannerStore((s) => s.analysisError);
   const isAiMode = usePlannerStore((s) => s.isAiMode);
+  const [showModal, setShowModal] = useState(false);
+  const autoTriggered = useRef(false);
+
+  useEffect(() => {
+    if (analysisState.step5 === "ready" && !autoTriggered.current) {
+      autoTriggered.current = true;
+      const timer = setTimeout(() => setShowModal(true), 2000);
+      return () => clearTimeout(timer);
+    }
+  }, [analysisState.step5]);
 
   const stepKey = `step${currentStep}` as `step${StepNumber}`;
   const isLoading = analysisState[stepKey] === "loading";
@@ -90,6 +102,13 @@ export default function PlannerPage() {
         </nav>
 
         <div className="border-t border-[var(--form-border-color)] p-4">
+          <button
+            type="button"
+            onClick={() => setShowModal(true)}
+            className="mb-4 w-full rounded-[var(--form-radius)] border border-[var(--form-border-color)] px-3 py-2 text-xs text-text-secondary transition-colors hover:border-amber-gold/30 hover:text-text-primary"
+          >
+            Preview sign-up
+          </button>
           <div className="mb-2 flex justify-between text-xs text-text-muted">
             <span>Progress</span>
             <span className="font-mono">{completedSteps}/5</span>
@@ -207,10 +226,21 @@ export default function PlannerPage() {
       {/* Right Panel (desktop) */}
       <aside className="hidden w-[420px] shrink-0 overflow-y-auto border-l border-[var(--form-border-color)] bg-bg-panel p-6 xl:block">
         <RightPanel />
+        {analysisState.step5 === "ready" && (
+          <button
+            type="button"
+            onClick={() => setShowModal(true)}
+            className="mt-6 w-full rounded-[var(--form-radius)] bg-brand-red px-4 py-3 text-sm font-semibold text-text-primary transition-opacity hover:opacity-90"
+          >
+            Publish Profile &amp; Export Report
+          </button>
+        )}
       </aside>
 
       {/* Right Panel (mobile accordion) */}
       <MobileRightPanel />
+
+      <SignUpModal open={showModal} onClose={() => setShowModal(false)} />
     </div>
   );
 }
