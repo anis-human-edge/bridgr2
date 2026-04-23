@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { createSupabaseServer } from "@/lib/db/supabase-server";
 import { getUser } from "@/lib/auth/get-user";
 import { ProductProfile } from "@/components/product-profile/product-profile";
+import { ProductChatbot } from "@/components/product-profile/product-chatbot";
 
 type PageProps = {
   params: Promise<{ slug: string }>;
@@ -147,20 +148,23 @@ export default async function ProductPage({ params }: PageProps) {
   } | null;
 
   return (
-    <ProductProfile
-      product={product}
-      brand={brand}
-      userRole={userRole}
-      isOwner={isOwner}
-      isAuthenticated={!!userId}
-      userId={userId}
-      initialCounts={{
-        likes: likeCount ?? 0,
-        comments: commentCount ?? 0,
-        buyIntents: buyIntentCount ?? 0,
-        promoteIntents: promoteIntentCount ?? 0,
-      }}
-      initialUserHasLiked={userHasLiked}
-    />
+    <>
+      <ProductProfile
+        product={product}
+        brand={brand}
+        userRole={userRole}
+        isOwner={isOwner}
+        isAuthenticated={!!userId}
+        userId={userId}
+        initialCounts={{
+          likes: likeCount ?? 0,
+          comments: commentCount ?? 0,
+          buyIntents: buyIntentCount ?? 0,
+          promoteIntents: promoteIntentCount ?? 0,
+        }}
+        initialUserHasLiked={userHasLiked}
+      />
+      <ProductChatbot productId={product.id} />
+    </>
   );
 }
