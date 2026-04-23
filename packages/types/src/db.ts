@@ -198,6 +198,30 @@ export type Database = {
           },
         ]
       }
+      ai_cache: {
+        Row: {
+          cache_key: string
+          created_at: string | null
+          expires_at: string
+          id: string
+          value: Json
+        }
+        Insert: {
+          cache_key: string
+          created_at?: string | null
+          expires_at: string
+          id?: string
+          value: Json
+        }
+        Update: {
+          cache_key?: string
+          created_at?: string | null
+          expires_at?: string
+          id?: string
+          value?: Json
+        }
+        Relationships: []
+      }
       brand_creator_signals: {
         Row: {
           brand_id: string
@@ -1564,6 +1588,14 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      can_create_message_thread: {
+        Args: {
+          p_brand_id: string
+          p_creator_id: string
+          p_unlock_source: string
+        }
+        Returns: boolean
+      }
       current_user_id: { Args: never; Returns: string }
       current_user_role: {
         Args: never
@@ -1859,3 +1891,4 @@ export const Constants = {
     },
   },
 } as const
+

@@ -29,6 +29,8 @@ export default function PlannerPage() {
   const setStep = usePlannerStore((s) => s.setStep);
   const analysisState = usePlannerStore((s) => s.analysisState);
   const runAnalysis = usePlannerStore((s) => s.runAnalysis);
+  const analysisError = usePlannerStore((s) => s.analysisError);
+  const isAiMode = usePlannerStore((s) => s.isAiMode);
 
   const stepKey = `step${currentStep}` as `step${StepNumber}`;
   const isLoading = analysisState[stepKey] === "loading";
@@ -142,6 +144,13 @@ export default function PlannerPage() {
                 {STEPS[currentStep - 1].title}
               </h2>
             </div>
+
+            {analysisError && (
+              <div className="mb-6 rounded-[var(--form-radius)] border border-brand-red/30 bg-brand-red/5 px-4 py-3 text-sm text-text-secondary">
+                {analysisError}
+                {!isAiMode && " Showing estimated data instead."}
+              </div>
+            )}
 
             <StepForm step={currentStep} />
           </div>

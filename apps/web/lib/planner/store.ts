@@ -14,6 +14,8 @@ interface PlannerStore {
   stepData: StepData;
   analysisState: AnalysisStates;
   analysisData: AnalysisData;
+  analysisError: string | null;
+  isAiMode: boolean;
   setStep: (step: StepNumber) => void;
   updateStepData: <K extends keyof StepData>(
     step: K,
@@ -94,6 +96,8 @@ export const usePlannerStore = create<PlannerStore>()(
       stepData: initialStepData,
       analysisState: initialAnalysisState,
       analysisData: initialAnalysisData,
+      analysisError: null,
+      isAiMode: false,
 
       setStep: (step) => set({ currentStep: step }),
 
@@ -109,15 +113,43 @@ export const usePlannerStore = create<PlannerStore>()(
         const stepKey = `step${step}` as keyof AnalysisStates;
         set((state) => ({
           analysisState: { ...state.analysisState, [stepKey]: "loading" as AnalysisState },
+          analysisError: null,
         }));
 
-        await new Promise((r) => setTimeout(r, 1600));
+        try {
+          const res = await fetch("/api/planner/analyse", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              step,
+              stepData: get().stepData,
+              accumulatedData: get().analysisData,
+            }),
+          });
 
-        const demo = getDemoData(step, get().stepData);
-        set((state) => ({
-          analysisState: { ...state.analysisState, [stepKey]: "ready" as AnalysisState },
-          analysisData: { ...state.analysisData, ...demo },
-        }));
+          if (!res.ok) {
+            throw new Error(
+              res.status === 429
+                ? "Rate limit reached. Please wait before analysing again."
+                : "Analysis failed. Please try again."
+            );
+          }
+
+          const json = await res.json();
+          set((state) => ({
+            analysisState: { ...state.analysisState, [stepKey]: "ready" as AnalysisState },
+            analysisData: { ...state.analysisData, ...json.data },
+            isAiMode: true,
+          }));
+        } catch (err) {
+          const demo = getDemoData(step, get().stepData);
+          set((state) => ({
+            analysisState: { ...state.analysisState, [stepKey]: "ready" as AnalysisState },
+            analysisData: { ...state.analysisData, ...demo },
+            analysisError: err instanceof Error ? err.message : "Analysis failed",
+            isAiMode: false,
+          }));
+        }
       },
     }),
     {
@@ -127,6 +159,7 @@ export const usePlannerStore = create<PlannerStore>()(
         stepData: state.stepData,
         analysisState: state.analysisState,
         analysisData: state.analysisData,
+        isAiMode: state.isAiMode,
       }),
     }
   )
