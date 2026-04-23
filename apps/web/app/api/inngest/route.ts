@@ -7,6 +7,7 @@ import {
   computeCreatorScores,
   triggerDailyScoring,
 } from "@/lib/inngest/scoring";
+import { processCreatorPayouts } from "@/lib/inngest/payouts";
 
 export const { GET, POST, PUT } = serve({
   client: inngest,
@@ -18,5 +19,6 @@ export const { GET, POST, PUT } = serve({
     computeProductScores,
     computeCreatorScores,
     triggerDailyScoring,
+    processCreatorPayouts,
   ],
 });
