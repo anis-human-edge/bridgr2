@@ -7,7 +7,7 @@
 | SPEC-003 | Supabase Auth + Role Routing | Complete | 2026-04-22 |
 | SPEC-004 | Row-Level Security Policies | Complete | 2026-04-22 |
 | SPEC-005 | Landing Page | Complete | 2026-04-23 |
-| SPEC-006 | Brand Intelligence Planner (Structure) | Pending | |
+| SPEC-006 | Brand Intelligence Planner (Structure) | Complete | 2026-04-23 |
 | SPEC-007 | AI Intelligence Engine | Pending | |
 | SPEC-008 | Sign-Up Conversion Modal | Pending | |
 | SPEC-009 | Product Profile Editor | Pending | |

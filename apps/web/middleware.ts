@@ -2,7 +2,7 @@ import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 import type { Database } from "@bridgr/types";
 
-const PUBLIC_PATHS = ["/", "/sign-in", "/sign-up", "/onboarding"];
+const PUBLIC_PATHS = ["/", "/sign-in", "/sign-up", "/onboarding", "/planner"];
 
 function isPublicPath(pathname: string): boolean {
   if (PUBLIC_PATHS.includes(pathname)) return true;
