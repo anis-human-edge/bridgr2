@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import type { Json } from "@bridgr/types";
 import { createSupabaseServer } from "@/lib/db/supabase-server";
 import { getUser } from "@/lib/auth/get-user";
+import { inngest } from "@/lib/inngest/client";
 
 const STAGE_ORDER = [
   "submission",
@@ -67,6 +68,11 @@ export async function POST(
   if (updateError) {
     return NextResponse.json({ error: updateError.message }, { status: 500 });
   }
+
+  await inngest.send({
+    name: "cycle/stage.changed",
+    data: { cycleId: id, stage: nextStage },
+  });
 
   await supabase.from("manager_actions").insert({
     manager_id: auth.user.id,

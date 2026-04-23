@@ -2,6 +2,13 @@ import { inngest } from "./client";
 import { createSupabaseService } from "@/lib/db/supabase-service";
 import type { Enums } from "@bridgr/types";
 
+async function emitStageChanged(cycleId: string, stage: string) {
+  await inngest.send({
+    name: "cycle/stage.changed",
+    data: { cycleId, stage },
+  });
+}
+
 export const createMonthlyCycle = inngest.createFunction(
   {
     id: "create-monthly-cycle",
@@ -81,6 +88,8 @@ export const advanceCycleStage = inngest.createFunction(
         .from("cycles")
         .update({ stage: transition.nextStage })
         .eq("id", cycle.id);
+
+      await emitStageChanged(cycle.id, transition.nextStage);
 
       return {
         cycleId: cycle.id,

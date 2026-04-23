@@ -1,8 +1,14 @@
 import { serve } from "inngest/next";
 import { inngest } from "@/lib/inngest/client";
 import { createMonthlyCycle, advanceCycleStage } from "@/lib/inngest/cycle-cron";
+import { auditProductsOnCycleStart, runProductAudit } from "@/lib/inngest/ai-audit";
 
 export const { GET, POST, PUT } = serve({
   client: inngest,
-  functions: [createMonthlyCycle, advanceCycleStage],
+  functions: [
+    createMonthlyCycle,
+    advanceCycleStage,
+    auditProductsOnCycleStart,
+    runProductAudit,
+  ],
 });
