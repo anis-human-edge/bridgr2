@@ -2,11 +2,11 @@ import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 import type { Database } from "@bridgr/types";
 
-const PUBLIC_PATHS = ["/", "/sign-in", "/sign-up", "/onboarding", "/planner"];
+const PUBLIC_PATHS = ["/", "/sign-in", "/sign-up", "/onboarding", "/planner", "/creator/apply"];
 
 function isPublicPath(pathname: string): boolean {
   if (PUBLIC_PATHS.includes(pathname)) return true;
-  if (pathname.startsWith("/(public)") || pathname.startsWith("/api/auth") || pathname.startsWith("/api/planner"))
+  if (pathname.startsWith("/(public)") || pathname.startsWith("/api/auth") || pathname.startsWith("/api/planner") || pathname.startsWith("/api/creator-planner"))
     return true;
   if (pathname.startsWith("/product/") || pathname.startsWith("/api/products/") || pathname.startsWith("/api/creators/"))
     return true;
