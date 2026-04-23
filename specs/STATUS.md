@@ -29,10 +29,10 @@
 | SPEC-025 | First-Party Affiliate Tracking | Complete | 2026-04-23 |
 | SPEC-026 | Stripe Connect Payouts | Complete | 2026-04-23 |
 | SPEC-027 | Messaging System | Complete | 2026-04-23 |
-| SPEC-028 | Manager Dashboard Shell | Pending | |
-| SPEC-029 | Applications Queue | Pending | |
-| SPEC-030 | Scoring Oversight + Override | Pending | |
-| SPEC-031 | Disputes Management | Pending | |
+| SPEC-028 | Manager Dashboard Shell | Complete | 2026-04-23 |
+| SPEC-029 | Applications Queue | Complete | 2026-04-23 |
+| SPEC-030 | Scoring Oversight + Override | Complete | 2026-04-23 |
+| SPEC-031 | Disputes Management | Complete | 2026-04-23 |
 | SPEC-032 | Transactional Email | Pending | |
 | SPEC-033 | PostHog Analytics | Pending | |
 | SPEC-034 | PDF Intelligence Report | Pending | |
