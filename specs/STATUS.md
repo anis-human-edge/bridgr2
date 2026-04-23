@@ -24,7 +24,7 @@
 | SPEC-020 | AI Audit Engine | Complete | 2026-04-23 |
 | SPEC-021 | Scoring Engine | Complete | 2026-04-23 |
 | SPEC-022 | Top 10 Publish System | Complete | 2026-04-23 |
-| SPEC-023 | Event Night Mobile Views | Pending | |
+| SPEC-023 | Event Night Mobile Views | Complete | 2026-04-23 |
 | SPEC-024 | Deal Management | Pending | |
 | SPEC-025 | First-Party Affiliate Tracking | Pending | |
 | SPEC-026 | Stripe Connect Payouts | Pending | |
