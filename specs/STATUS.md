@@ -28,7 +28,7 @@
 | SPEC-024 | Deal Management | Complete | 2026-04-23 |
 | SPEC-025 | First-Party Affiliate Tracking | Complete | 2026-04-23 |
 | SPEC-026 | Stripe Connect Payouts | Complete | 2026-04-23 |
-| SPEC-027 | Messaging System | Pending | |
+| SPEC-027 | Messaging System | Complete | 2026-04-23 |
 | SPEC-028 | Manager Dashboard Shell | Pending | |
 | SPEC-029 | Applications Queue | Pending | |
 | SPEC-030 | Scoring Oversight + Override | Pending | |
