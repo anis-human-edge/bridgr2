@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { createSupabaseServer } from "@/lib/db/supabase-server";
 import { getUser } from "@/lib/auth/get-user";
-import { serverTrack } from "@/lib/analytics/events";
+import { serverTrack } from "@/lib/analytics/events-server";
 
 export async function POST(
   _request: NextRequest,

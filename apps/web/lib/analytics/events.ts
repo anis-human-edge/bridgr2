@@ -1,5 +1,4 @@
 import posthog from "posthog-js";
-import { getServerPostHog } from "./posthog-server";
 
 type PlannerStepEvent = {
   step: number;
@@ -77,16 +76,6 @@ export function trackDealConfirmed(data: DealConfirmedEvent) {
 export function trackAffiliateConversion(data: AffiliateConversionEvent) {
   if (typeof window === "undefined") return;
   posthog.capture("affiliate_conversion", data);
-}
-
-export function serverTrack(
-  distinctId: string,
-  event: string,
-  properties?: Record<string, unknown>
-) {
-  const ph = getServerPostHog();
-  if (!ph) return;
-  ph.capture({ distinctId, event, properties });
 }
 
 export function identifyUser(

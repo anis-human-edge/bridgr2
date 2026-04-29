@@ -3,9 +3,9 @@ import { createSupabaseServer } from "@/lib/db/supabase-server";
 
 export async function PATCH(
   request: NextRequest,
-  { params }: { params: Promise<{ id: string; pid: string }> }
+  { params }: { params: Promise<{ brandId: string; productId: string }> }
 ) {
-  const { id: brandId, pid: productId } = await params;
+  const { brandId, productId } = await params;
   const supabase = await createSupabaseServer();
 
   const {

@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { createSupabaseServer } from "@/lib/db/supabase-server";
 import { z } from "zod";
-import { serverTrack } from "@/lib/analytics/events";
+import { serverTrack } from "@/lib/analytics/events-server";
 
 type RouteContext = {
   params: Promise<{ id: string }>;

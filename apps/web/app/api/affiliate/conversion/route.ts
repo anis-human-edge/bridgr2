@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { createSupabaseService } from "@/lib/db/supabase-service";
 import { createHmac } from "crypto";
 import { z } from "zod/v4";
-import { serverTrack } from "@/lib/analytics/events";
+import { serverTrack } from "@/lib/analytics/events-server";
 
 const conversionSchema = z.object({
   deal_code: z.string(),

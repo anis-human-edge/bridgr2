@@ -3,7 +3,7 @@ import { createSupabaseServer } from "@/lib/db/supabase-server";
 import { getUser } from "@/lib/auth/get-user";
 import { z } from "zod/v4";
 import type { Json } from "@bridgr/types";
-import { serverTrack } from "@/lib/analytics/events";
+import { serverTrack } from "@/lib/analytics/events-server";
 
 const actionSchema = z.object({
   targetType: z.enum(["brand", "creator", "product"]),
